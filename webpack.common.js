@@ -1,5 +1,11 @@
 const path = require('path');
 const webpack = require('webpack');
+const crypto = require('crypto');
+
+// Webpack 4 defaults to MD4 hashes, which OpenSSL 3 (Node 17+) rejects.
+const origCreateHash = crypto.createHash;
+crypto.createHash = (algorithm, options) =>
+	origCreateHash(algorithm === 'md4' ? 'sha256' : algorithm, options);
 
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
@@ -11,7 +17,8 @@ module.exports = {
 
 	output: {
 		filename: '[name].[chunkhash].js',
-		path: path.resolve(__dirname, 'dist')
+		path: path.resolve(__dirname, 'dist'),
+		hashFunction: 'sha256'
 	},
 
 	plugins: [
