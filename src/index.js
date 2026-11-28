@@ -1,4 +1,3 @@
-import startLogger from './logger.js';
 import 'augmented-ui/augmented.css'
 import 'bootstrap';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -69,7 +68,6 @@ class LoadedApp extends React.Component{
 }
 
 $( document ).ready(function() {
-	startLogger();
 	$("body").removeClass("loading");
 	getAllData().then(function() {
 		$("body").addClass("fullyloaded"); //hide the loading stuff and add some different css rules
